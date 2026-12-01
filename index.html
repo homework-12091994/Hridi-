@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics World</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:#f4f8ff;
+    color:#344b67;
+}
+
+header {
+    text-align:center;
+    padding:35px 15px;
+    background:linear-gradient(135deg,#d9eaff,#e9f4ff,#e8eaff);
+}
+
+header h1 {
+    font-size:32px;
+    margin-bottom:10px;
+    color:#486d9b;
+}
+
+header p {
+    color:#7794b4;
+}
+
+nav {
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    padding:15px;
+    background:#ffffff;
+}
+
+nav a {
+    text-decoration:none;
+    color:#6486a9;
+    font-weight:bold;
+}
+
+.container {
+    max-width:1000px;
+    margin:auto;
+    padding:25px;
+}
+
+.section-title {
+    margin-bottom:20px;
+    color:#567ca7;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card {
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 5px 20px rgba(100,130,180,0.08);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom:12px;
+    color:#6386b1;
+}
+
+.card p {
+    line-height:1.7;
+}
+
+.formula {
+    font-size:22px;
+    text-align:center;
+    padding:15px;
+    background:#edf5ff;
+    border-radius:12px;
+    margin-top:12px;
+    color:#517da8;
+}
+
+.simulator {
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    margin-top:25px;
+    box-shadow:0 5px 20px rgba(100,130,180,0.08);
+}
+
+input[type="range"] {
+    width:100%;
+    margin:15px 0;
+    accent-color:#79a8d8;
+}
+
+button {
+    border:none;
+    background:#79a8d8;
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover {
+    background:#568bc4;
+}
+
+#motionBox {
+    height:130px;
+    background:#eef6ff;
+    border-radius:15px;
+    margin-top:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+#ball {
+    height:45px;
+    width:45px;
+    background:#88b8e8;
+    border-radius:50%;
+    position:absolute;
+    bottom:15px;
+    left:10px;
+    transition:left 1s linear;
+    box-shadow:0 4px 10px #c4d8ee;
+}
+
+.fact {
+    margin-top:25px;
+    background:#e7f2ff;
+    padding:25px;
+    border-radius:18px;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    background:#e6f0ff;
+    color:#7a98b8;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚛️ Physics World</h1>
+    <p>Explore the universe through Physics</p>
+</header>
+
+<nav>
+    <a href="#topics">Topics</a>
+    <a href="#formulas">Formulas</a>
+    <a href="#simulation">Simulation</a>
+    <a href="#facts">Facts</a>
+</nav>
+
+<div class="container">
+
+<!-- TOPICS -->
+
+<section id="topics">
+
+<h2 class="section-title">📚 Physics Topics</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>🚀 Mechanics</h3>
+<p>Motion, force, velocity, acceleration এবং Newton's laws সম্পর্কে জানো।</p>
+</div>
+
+<div class="card">
+<h3>🌊 Wave</h3>
+<p>Wave motion, frequency, wavelength ও sound wave সম্পর্কে ধারণা নাও।</p>
+</div>
+
+<div class="card">
+<h3>⚡ Electricity</h3>
+<p>Electric current, voltage, resistance ও circuit-এর ধারণা শিখো।</p>
+</div>
+
+<div class="card">
+<h3>🔭 Optics</h3>
+<p>Light, reflection, refraction এবং lens-এর কাজ সম্পর্কে জানো।</p>
+</div>
+
+<div class="card">
+<h3>🌌 Astronomy</h3>
+<p>Universe, planets, stars এবং space-এর পদার্থবিজ্ঞান।</p>
+</div>
+
+<div class="card">
+<h3>🧲 Magnetism</h3>
+<p>Magnetic field, magnetic force ও electromagnetism সম্পর্কে জানো।</p>
+</div>
+
+</div>
+</section>
+
+<!-- FORMULAS -->
+
+<section id="formulas" style="margin-top:40px">
+
+<h2 class="section-title">📐 Important Formulas</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Velocity</h3>
+<div class="formula">v = s / t</div>
+</div>
+
+<div class="card">
+<h3>Acceleration</h3>
+<div class="formula">a = (v-u) / t</div>
+</div>
+
+<div class="card">
+<h3>Force</h3>
+<div class="formula">F = ma</div>
+</div>
+
+<div class="card">
+<h3>Kinetic Energy</h3>
+<div class="formula">KE = ½mv²</div>
+</div>
+
+<div class="card">
+<h3>Potential Energy</h3>
+<div class="formula">PE = mgh</div>
+</div>
+
+<div class="card">
+<h3>Ohm's Law</h3>
+<div class="formula">V = IR</div>
+</div>
+
+</div>
+</section>
+
+<!-- SIMULATION -->
+
+<section id="simulation" style="margin-top:40px">
+
+<h2 class="section-title">🚀 Motion Simulator</h2>
+
+<div class="simulator">
+
+<h3>Change the velocity!</h3>
+
+<label>Velocity: <span id="speed">5</span> m/s</label>
+
+<input type="range" min="1" max="20" value="5"
+oninput="changeSpeed(this.value)">
+
+<button onclick="moveBall()">▶ Run Simulation</button>
+
+<div id="motionBox">
+<div id="ball"></div>
+</div>
+
+<p style="margin-top:15px">
+Velocity পরিবর্তন করে দেখো কীভাবে একটি বস্তুর motion পরিবর্তিত হয়।
+</p>
+
+</div>
+</section>
+
+<!-- FACTS -->
+
+<section id="facts">
+
+<h2 class="section-title" style="margin-top:40px">✨ Physics Facts</h2>
+
+<div class="fact">
+<h3>Did you know?</h3>
+<p id="factText">
+Light travels approximately 299,792 km per second in vacuum!
+</p>
+
+<button onclick="newFact()">Next Fact →</button>
+</div>
+
+</section>
+
+</div>
+
+<footer>
+Made with ⚛️ & curiosity | Physics World
+</footer>
+
+<script>
+
+let velocity = 5;
+
+function changeSpeed(value) {
+    velocity = value;
+    document.getElementById("speed").innerText = value;
+}
+
+function moveBall() {
+
+    let ball = document.getElementById("ball");
+    let box = document.getElementById("motionBox");
+
+    let maxDistance = box.clientWidth - ball.clientWidth - 20;
+
+    let distance = Math.min(velocity * 12, maxDistance);
+
+    ball.style.left = distance + "px";
+
+    setTimeout(() => {
+        ball.style.left = "10px";
+    }, 1500);
+}
+
+const facts = [
+"Light travels approximately 299,792 km per second in vacuum!",
+"Gravity keeps planets moving around the Sun.",
+"Sound cannot travel through a vacuum.",
+"An astronaut can experience microgravity in space.",
+"Electricity is the movement of electric charge.",
+"Black holes have extremely strong gravitational fields.",
+"Energy cannot be created or destroyed in an isolated system."
+];
+
+function newFact() {
+    let random = Math.floor(Math.random() * facts.length);
+    document.getElementById("factText").innerText = facts[random];
+}
+
+</script>
+
+</body>
+</html>
